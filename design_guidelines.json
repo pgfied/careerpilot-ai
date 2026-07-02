@@ -1,0 +1,149 @@
+{
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "rationale": "For a 'Linear, Notion, Vercel, and Stripe' inspired dashboard, we are using Archetype 4. It focuses on functional clarity, deep blacks, high-contrast white text, subtle glowing accents, and minimal chrome. This provides a premium, developer/tech-focused SaaS feel.",
+  "colors": {
+    "dark": {
+      "background": "#000000",
+      "surface": "#0A0A0A",
+      "surface_hover": "#141414",
+      "surface_elevated": "#121212",
+      "border": "rgba(255, 255, 255, 0.1)",
+      "border_hover": "rgba(255, 255, 255, 0.2)",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "text_muted": "#52525B",
+      "primary": "#FFFFFF",
+      "on_primary": "#000000",
+      "accent": "#0055FF",
+      "status_success": "#10B981",
+      "status_warning": "#F59E0B",
+      "status_error": "#EF4444"
+    },
+    "light": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F4F4F5",
+      "surface_elevated": "#FFFFFF",
+      "border": "#E4E4E7",
+      "border_hover": "#D4D4D8",
+      "text_primary": "#09090B",
+      "text_secondary": "#71717A",
+      "text_muted": "#A1A1AA",
+      "primary": "#09090B",
+      "on_primary": "#FFFFFF",
+      "accent": "#0055FF",
+      "status_success": "#059669",
+      "status_warning": "#D97706",
+      "status_error": "#DC2626"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "'Outfit', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-semibold tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl font-medium tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-secondary",
+      "micro": "text-xs uppercase tracking-wider text-muted font-semibold"
+    }
+  },
+  "layout_and_spacing": {
+    "general": "Generous padding. Containers with borders use p-6 or p-8.",
+    "sidebar": "w-64 fixed inset-y-0 left-0 border-r border-border bg-surface/50 backdrop-blur-xl z-40",
+    "main_content": "ml-64 p-8 min-h-screen",
+    "grid_system": "Bento-style grids for dashboard. 12-column base. Use gap-6 or gap-8.",
+    "radius": "rounded-xl for cards, rounded-lg for buttons/inputs, rounded-full for badges/avatars."
+  },
+  "component_patterns": {
+    "cards": {
+      "base": "bg-surface border border-border rounded-xl p-6",
+      "hover": "hover:border-border_hover transition-colors duration-200",
+      "kpi_card": "flex flex-col gap-2. Value text-3xl font-semibold. Chart sparkline placed at bottom."
+    },
+    "buttons": {
+      "primary": "bg-primary text-on_primary px-4 py-2 rounded-lg font-medium hover:opacity-90 active:scale-[0.98] transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)]",
+      "secondary": "bg-transparent border border-border text-text_primary px-4 py-2 rounded-lg font-medium hover:bg-surface_hover active:scale-[0.98] transition-all",
+      "ghost": "bg-transparent text-text_secondary hover:text-text_primary hover:bg-surface_hover px-3 py-1.5 rounded-lg transition-colors"
+    },
+    "forms_and_inputs": {
+      "container": "flex flex-col gap-1.5",
+      "label": "text-sm font-medium text-text_secondary",
+      "input": "bg-background border border-border rounded-lg px-3 py-2 text-text_primary focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-all placeholder:text-text_muted"
+    },
+    "kanban_board": {
+      "container": "flex overflow-x-auto gap-6 pb-4 snap-x",
+      "column": "flex-none w-80 bg-surface_elevated/50 rounded-xl p-4 border border-border/50",
+      "column_header": "flex justify-between items-center mb-4 pb-2 border-b border-border text-sm font-medium",
+      "item": "bg-surface border border-border rounded-lg p-4 mb-3 shadow-sm hover:border-accent/50 cursor-grab active:cursor-grabbing transition-colors"
+    },
+    "chat_interface": {
+      "container": "flex flex-col h-[600px] border border-border rounded-xl overflow-hidden bg-background",
+      "message_area": "flex-1 overflow-y-auto p-6 space-y-6",
+      "user_bubble": "bg-surface border border-border ml-auto max-w-[80%] rounded-2xl rounded-tr-sm p-4",
+      "ai_bubble": "bg-transparent border-l-2 border-accent mr-auto max-w-[80%] p-4 pl-5",
+      "input_area": "p-4 bg-surface border-t border-border"
+    },
+    "charts": {
+      "style": "Minimalist. Hide standard grid lines. Use subtle dashed lines for y-axis if necessary. Tooltips should match card style (bg-surface, border-border, rounded-lg).",
+      "colors": [
+        "#0055FF",
+        "#10B981",
+        "#8B5CF6",
+        "#F59E0B"
+      ]
+    },
+    "badges": {
+      "base": "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border",
+      "success": "bg-green-500/10 text-green-500 border-green-500/20",
+      "warning": "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
+      "neutral": "bg-surface_hover text-text_secondary border-border"
+    }
+  },
+  "micro_interactions": {
+    "hover_states": "All interactive elements MUST have visible hover states. Use transition-all duration-200.",
+    "active_states": "Buttons use active:scale-[0.98] to feel tactile.",
+    "focus_rings": "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background outline-none",
+    "page_transitions": "Use Framer Motion. Simple fade in and slight upward slide (initial={opacity: 0, y: 10}, animate={opacity: 1, y: 0}).",
+    "skeleton_loaders": "animate-pulse bg-surface_hover rounded-lg"
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text contrast meets APCA/WCAG standards. Do not use pure grey on grey.",
+    "testing_attributes": "All interactive and key informational elements MUST include `data-testid` attribute in kebab-case, representing role (e.g., `data-testid='login-submit-button'`, `data-testid='kanban-card-123'`)."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODI5ODAzOTB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "user_avatar_1",
+        "description": "Professional headshot for sample user profile."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODI5ODAzOTB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "career_coach_avatar",
+        "description": "Avatar for the AI Career Coach or placeholder expert."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1665652475985-37e285aeff53?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdyYWRpZW50JTIwZGFyayUyMG1vZGVybnxlbnwwfHx8fDE3ODI5ODAzNzZ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "auth_background",
+        "description": "Subtle abstract dark gradient for the Auth page split-screen background."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind CSS for styling. Implement Dark Mode via a 'dark' class on the HTML tag, managed by a ThemeProvider.",
+    "Follow the Archetype 4 aesthetic: heavy reliance on deep blacks/greys, stark white text, and very subtle border outlines (border-white/10).",
+    "Use 'Outfit' for all headings and 'Manrope' for body text. Make sure to import them via Google Fonts.",
+    "Build the dashboard layout with a fixed sidebar and a main scrollable area. Ensure mobile responsiveness via a hamburger menu.",
+    "For the Kanban board, use a drag-and-drop library like @hello-pangea/dnd.",
+    "Use Recharts for the Dashboard charts. Remove standard grid lines and use custom tooltips matching the card design.",
+    "For the AI Chat interface, differentiate the AI message with a subtle left border instead of a full background bubble to keep the UI clean.",
+    "Ensure all interactive elements have `data-testid` attributes as specified."
+  ]
+}
